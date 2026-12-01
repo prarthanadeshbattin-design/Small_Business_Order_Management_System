@@ -47,18 +47,28 @@ def product_menu():
             product = search_product("data/products.csv", product_id)
             if product:
                 print(product)
+            else:
+                print("Product not found.")
         elif input_choice == '4':
             product_id = input("Enter Product ID to update: ")
             product = search_product("data/products.csv", product_id)
             if product:
-                print("Product found. Please enter the new details.")
-                product_name = input("Enter Product Name: ")
-                price = float(input("Enter Product Price: "))
-                quantity = int(input("Enter Product Quantity: "))
-                update_product("data/products.csv", product_id, product_name, price, quantity)
-                print("Product updated successfully!")
+                product_name = input("Enter Product Name (press Enter to skip): ")
+                if product_name == "":
+                    product_name = None
+                price_input = input("Enter Product Price (press Enter to skip): ")
+                quantity_input = input("Enter Product Quantity (press Enter to skip): ")
+                try:
+                    price = float(price_input) if price_input else None
+                    quantity = int(quantity_input) if quantity_input else None
+
+                    update_product("data/products.csv", product_id, product_name, price, quantity)
+                    print("Product updated successfully!")
+                except ValueError as e:
+                    print("Error:", e)
             else:
                 print("Product not found.")
+
         elif input_choice == '5':
             product_id = input("Enter Product ID to delete: ")
             delete_product("data/products.csv", product_id)

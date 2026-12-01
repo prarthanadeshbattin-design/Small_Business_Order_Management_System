@@ -1,1 +1,6 @@
 customer_id,customer_name,phone,email
+CUST001,Aarav Patel,07123456001,aarav@example.com
+CUST002,Diya Shah,07123456002,diya@example.com
+CUST003,Rohan Mehta,07123456003,rohan@example.com
+CUST004,Anaya Desai,01234567004,anaya@example.com
+CUST005,Kabir Joshi,07123456005,kabir@example.com
