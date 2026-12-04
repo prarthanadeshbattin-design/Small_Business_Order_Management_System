@@ -1,3 +1,8 @@
+# GenAI Acknowledgement:
+# I acknowledge the use of OpenAI ChatGPT (https://chatgpt.com/) as a GenAI-assisted reviewer.
+# It provided feedback on potential improvements.
+# I reviewed the suggestion, checked the code, and tested it myself.
+
 import csv
 
 def read_products_from_csv(file_path):

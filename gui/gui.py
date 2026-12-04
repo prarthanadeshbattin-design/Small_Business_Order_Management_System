@@ -1,3 +1,8 @@
+# GenAI Acknowledgement:
+# I acknowledge the use of OpenAI ChatGPT (https://chatgpt.com/) as a GenAI-assisted reviewer.
+# It provided feedback on potential improvements.
+# I reviewed the suggestion, checked the code, and tested it myself.
+
 import tkinter as tk
 from tkinter import ttk, messagebox
 from core.products import (read_products_from_csv,add_product, view_products, search_product, update_product, delete_product)
@@ -14,14 +19,109 @@ root = tk.Tk()
 root.title("Small Business Order Management System")
 root.geometry("850x550")
 
+
+# Sage Green Colour Theme
+style = ttk.Style(root)
+style.theme_use("clam")
+
+root.configure(bg="#F1F5ED")
+
+style.configure("TFrame", background="#F1F5ED")
+style.configure("Sidebar.TFrame", background="#DCE8D5")
+
+# Dashboard Styling
+style.configure(
+    "DashboardTitle.TLabel",
+    background="#F1F5ED",
+    foreground="#354333",
+    font=("Helvetica", 22, "bold")
+)
+
+style.configure(
+    "Welcome.TLabel",
+    background="#DCE8D5",
+    foreground="#354333",
+    font=("Helvetica", 11),
+    padding=12
+)
+
+style.configure(
+    "Card.TFrame",
+    background="#FFFFFF",
+    relief="flat"
+)
+
+style.configure(
+    "CardTitle.TLabel",
+    background="#FFFFFF",
+    foreground="#718B65",
+    font=("Helvetica", 12, "bold")
+)
+
+style.configure(
+    "CardValue.TLabel",
+    background="#FFFFFF",
+    foreground="#354333",
+    font=("Helvetica", 24, "bold")
+)
+
+style.configure(
+    "TLabel",
+    background="#F1F5ED",
+    foreground="#354333",
+    font=("Helvetica", 10)
+)
+
+style.configure(
+    "TButton",
+    background="#718B65",
+    foreground="#FFFFFF",
+    padding=6,
+    font=("Helvetica", 10, "bold")
+)
+
+style.map(
+    "TButton",
+    background=[("active", "#5D7553")],
+    foreground=[("active", "#FFFFFF")]
+)
+
+style.configure(
+    "TEntry",
+    fieldbackground="#FFFFFF",
+    foreground="#354333"
+)
+
+style.configure(
+    "Treeview",
+    background="#FFFFFF",
+    foreground="#354333",
+    fieldbackground="#FFFFFF",
+    rowheight=25
+)
+
+style.configure(
+    "Treeview.Heading",
+    background="#DCE8D5",
+    foreground="#354333",
+    font=("Helvetica", 10, "bold")
+)
+
+style.map(
+    "Treeview",
+    background=[("selected", "#DCE8D5")],
+    foreground=[("selected", "#354333")]
+)
+
+
 main_frame = ttk.Frame(root, padding="10")
 main_frame.pack(fill="both", expand=True)
 
-sidebar_frame = ttk.Frame(main_frame, width=200, padding="10")
+sidebar_frame = ttk.Frame(main_frame, width=200, padding="10", style="Sidebar.TFrame")
 sidebar_frame.pack(side="left", fill="y")
 sidebar_frame.pack_propagate(False)
 
-app_title = ttk.Label(sidebar_frame, text="ORDER SYSTEM", font=("Helvetica", 14, "bold"))
+app_title = ttk.Label(sidebar_frame, text="ORDER SYSTEM", font=("Helvetica", 14, "bold"),foreground="#354333", background="#DCE8D5")
 app_title.pack(pady=10)
 
 content_frame = ttk.Frame(main_frame, padding="10")
@@ -38,45 +138,45 @@ def show_dashboard():
     orders = read_orders_from_csv("data/orders.csv")
     total_sales = sum(float(order['total']) for order in orders if order['status'] == 'Completed')
     
-    dashboard_label = ttk.Label(content_frame, text="Dashboard", font=("Helvetica", 20, "bold"))
+    dashboard_label = ttk.Label(content_frame, text="Dashboard", style="DashboardTitle.TLabel")
     dashboard_label.pack(anchor="w", pady=5)
 
-    welcome_label = ttk.Label(content_frame, text="Welcome to your Order Management System")
-    welcome_label.pack(anchor="w", pady=5)
+    welcome_label = ttk.Label(content_frame, text="Welcome to your Order Management System", style="Welcome.TLabel")
+    welcome_label.pack(fill="x", pady=10)
 
     cards_frame = ttk.Frame(content_frame)
     cards_frame.columnconfigure(0, weight=1)
     cards_frame.columnconfigure(1, weight=1)
     cards_frame.pack(fill="both", expand=True, pady=10)
-    card_frame = ttk.Frame(cards_frame, padding="10", relief="ridge")
+    card_frame = ttk.Frame(cards_frame, padding=15, style="Card.TFrame")
     card_frame.grid(row=0, column=0, padx=10, pady=10, sticky="nsew")
 
-    products_label = ttk.Label(card_frame, text="Products", font=("Helvetica", 12, "bold"))
+    products_label = ttk.Label(card_frame, text="Products",style="CardTitle.TLabel")
     products_label.pack(anchor="w", pady=5)
-    products_count = ttk.Label(card_frame, text="0", font=("Helvetica", 20, "bold"))
+    products_count = ttk.Label(card_frame, text="0", style="CardValue.TLabel")
     products_count.pack(anchor="w", pady=5)
     products_count.config(text=str(len(products)))
 
-    customer_card = ttk.Frame(cards_frame, padding="10", relief="ridge")
-    customers_label = ttk.Label(customer_card, text="Total Customers", font=("Helvetica", 12, "bold"))
+    customer_card = ttk.Frame(cards_frame, padding=15, style="Card.TFrame")
+    customers_label = ttk.Label(customer_card, text="Total Customers", style="CardTitle.TLabel")
     customers_label.pack(anchor="w", pady=5)
-    customers_count = ttk.Label(customer_card, text="0", font=("Helvetica", 20, "bold"))
+    customers_count = ttk.Label(customer_card, text="0", style="CardValue.TLabel")
     customers_count.pack(anchor="w", pady=5)
     customers_count.config(text=str(len(customers)))
     customer_card.grid(row=0, column=1, padx=10, pady=10, sticky="nsew")
 
-    orders_card = ttk.Frame(cards_frame, padding="10", relief="ridge")
-    orders_label = ttk.Label(orders_card, text="Total Orders", font=("Helvetica", 12, "bold"))
+    orders_card = ttk.Frame(cards_frame, padding=15, style="Card.TFrame")
+    orders_label = ttk.Label(orders_card, text="Total Orders", style="CardTitle.TLabel")
     orders_label.pack(anchor="w", pady=5)
-    orders_count = ttk.Label(orders_card, text="0", font=("Helvetica", 20, "bold"))
+    orders_count = ttk.Label(orders_card, text="0", style="CardValue.TLabel")
     orders_count.pack(anchor="w", pady=5)
     orders_count.config(text=str(len(orders)))
     orders_card.grid(row=1, column=0, padx=10, pady=10, sticky="nsew")
 
-    total_sales_card = ttk.Frame(cards_frame, padding="10", relief="ridge")
-    total_sales_label = ttk.Label(total_sales_card, text="Total Sales", font=("Helvetica", 12, "bold"))
+    total_sales_card = ttk.Frame(cards_frame, padding=15, style="Card.TFrame")
+    total_sales_label = ttk.Label(total_sales_card,text="Total Sales", style="CardTitle.TLabel")
     total_sales_label.pack(anchor="w", pady=5)
-    total_sales_count = ttk.Label(total_sales_card, text="£0.00", font=("Helvetica", 20, "bold"))
+    total_sales_count = ttk.Label(total_sales_card, text="£0.00", style="CardValue.TLabel")
     total_sales_count.pack(anchor="w", pady=5)
     total_sales_count.config(text=f"£{total_sales:.2f}")
     total_sales_card.grid(row=1, column=1, padx=10, pady=10, sticky="nsew")
