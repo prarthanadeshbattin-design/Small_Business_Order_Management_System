@@ -1,3 +1,8 @@
+# GenAI Acknowledgement:
+# I acknowledge the use of OpenAI ChatGPT (https://chatgpt.com/) as a GenAI-assisted reviewer.
+# It provided feedback on potential improvements.
+# I reviewed the suggestion, checked the code, and tested it myself.
+
 from core.products import view_products, add_product, search_product, update_product, delete_product
 from core.customers import view_customers, add_customer, search_customer, update_customer, delete_customer
 from core.orders import create_order, read_orders_from_csv, update_order_status, cancel_order
