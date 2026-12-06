@@ -50,7 +50,6 @@ Small_Business_Order_Management_System/
 │   └── orders.csv
 ├── gui/
 │   └── gui.py
-├── tests/
 ├── main.py
 ├── README.md
 └── .gitignore
@@ -59,7 +58,10 @@ Small_Business_Order_Management_System/
 ## How to Run
 
 ### Requirements
+
 - Python 3 installed.
+- Tkinter available in the Python installation.
+- No additional external Python packages are required.
 
 ### Run the CLI
 
