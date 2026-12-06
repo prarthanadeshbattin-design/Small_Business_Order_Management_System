@@ -83,3 +83,7 @@ The application uses CSV files to store product, customer and order information.
 
 This project demonstrates Python programming, modular programming, file handling, input validation, error handling and GUI development through a practical small-business management application.
 
+## GenAI Acknowledgement
+
+ChatGPT (OpenAI) was used to assist with preparing and improving the README file.
+
