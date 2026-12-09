@@ -6,6 +6,7 @@
 from datetime import datetime
 from .orders import read_orders_from_csv
 
+
 def daily_sales_summary(file_path, date):
     datetime.strptime(date, '%Y-%m-%d')
     orders = read_orders_from_csv(file_path)
@@ -25,6 +26,7 @@ def daily_sales_summary(file_path, date):
         'total_orders': total_orders,
         'total_items_sold': total_items_sold
     }
+
 
 def monthly_sales_summary(file_path, month, year):
     if month < 1 or month > 12:

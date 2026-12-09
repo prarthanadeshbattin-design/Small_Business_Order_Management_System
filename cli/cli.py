@@ -6,12 +6,12 @@
 from core.products import view_products, add_product, search_product, update_product, delete_product
 from core.customers import view_customers, add_customer, search_customer, update_customer, delete_customer
 from core.orders import create_order, read_orders_from_csv, update_order_status, cancel_order
-from core.sales import daily_sales_summary, monthly_sales_summary   
+from core.sales import daily_sales_summary, monthly_sales_summary
 
 def main_menu():
     print("Welcome to the Order Management System")
     print("1. Product")
-    print("2. Customers") 
+    print("2. Customers")
     print("3. Orders")
     print("4. Sales")
     print("5. Exit")
@@ -23,7 +23,7 @@ def main_menu():
 
 
 def product_menu():
-    while True: 
+    while True:
         print("Product Menu")
         print("1. Add Product")
         print("2. View Products")
@@ -96,6 +96,7 @@ def run_cli():
             print("Exiting the Order Management System. Goodbye!")
             break
 
+
 def customer_menu():
     while True:
         print("Customer Menu")
@@ -150,6 +151,7 @@ def customer_menu():
         elif input_choice == '6':
             break
 
+
 def order_menu():
     while True:
         print("Order Menu")
@@ -161,7 +163,7 @@ def order_menu():
         input_choice = input("Enter your choice (1-5): ")
         while input_choice not in ['1', '2', '3', '4', '5']:
             print("Invalid choice. Please select a valid option.")
-            input_choice = input("Enter your choice (1-5): ")   
+            input_choice = input("Enter your choice (1-5): ")
 
         if input_choice == '1':
             print("Create New Order")
@@ -193,6 +195,7 @@ def order_menu():
             print("Order cancelled successfully!")
         elif input_choice == '5':
             break
+
 
 def sales_menu():
     while True:

@@ -5,6 +5,7 @@
 
 import csv
 
+
 def read_products_from_csv(file_path):
     products = []
     with open(file_path, mode='r', newline='', encoding='utf-8') as csvfile:
@@ -36,7 +37,6 @@ def save_products_to_csv(products, file_path):
 
 
 def add_product(file_path, product_id, product_name, price, quantity):
-
     if not product_id or not product_name or price is None or quantity is None:
         raise ValueError("All product fields must be provided.")
 
@@ -60,9 +60,11 @@ def add_product(file_path, product_id, product_name, price, quantity):
     products.append(product)
     save_products_to_csv(products, file_path)
 
+
 def view_products(file_path):
     products = read_products_from_csv(file_path)
     return products
+
 
 def search_product(file_path, search_term):
     products = read_products_from_csv(file_path)
@@ -72,7 +74,8 @@ def search_product(file_path, search_term):
             matching_products.append(product)
     return matching_products
 
-def update_product(file_path, product_id, new_name=None, new_price=None, new_quantity=None):  
+
+def update_product(file_path, product_id, new_name=None, new_price=None, new_quantity=None):
     
     products = read_products_from_csv(file_path)
     product_found = False
@@ -95,7 +98,8 @@ def update_product(file_path, product_id, new_name=None, new_price=None, new_qua
     if not product_found:
         raise ValueError(f"Product with ID {product_id} not found.")
 
-    save_products_to_csv(products, file_path) 
+    save_products_to_csv(products, file_path)
+
 
 def delete_product(file_path, product_id):
     products = read_products_from_csv(file_path)

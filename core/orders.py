@@ -18,16 +18,18 @@ def read_orders_from_csv(file_path):
             for row in reader:
                 orders.append(row)
     except FileNotFoundError:
-        pass  # If the file doesn't exist, return an empty list
-    return orders   
+        pass
+    return orders
+
 
 def save_orders_to_csv(orders, file_path):
     with open(file_path, mode='w', newline='') as csvfile:
         fieldnames = ['order_id', 'customer_id', 'product_id', 'quantity', 'total', 'date', 'status']
-        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)    
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for order in orders:
             writer.writerow(order)
+
 
 def create_order(file_path, customer_file_path, product_file_path, order_id, customer_id, product_id, quantity, date, status):
 
@@ -80,7 +82,7 @@ def create_order(file_path, customer_file_path, product_file_path, order_id, cus
     if not any(product['product_id'] == product_id for product in products):
         raise ValueError(f"Product with ID {product_id} does not exist.")
 
-    product = next((p for p in products if p['product_id'] == product_id), None)    
+    product = next((p for p in products if p['product_id'] == product_id), None)
 
     if quantity > int(product['quantity']):
         raise ValueError("Insufficient stock available.")
@@ -102,7 +104,7 @@ def create_order(file_path, customer_file_path, product_file_path, order_id, cus
     orders.append(order)
 
     try:             
-        save_orders_to_csv(orders, file_path)   
+        save_orders_to_csv(orders, file_path)
         save_products_to_csv(products, product_file_path)
     except Exception:
         save_orders_to_csv(original_orders, file_path)
@@ -110,6 +112,7 @@ def create_order(file_path, customer_file_path, product_file_path, order_id, cus
         raise
         
     return order
+
 
 def update_order_status(file_path, order_id, new_status):
     orders = read_orders_from_csv(file_path)
@@ -131,6 +134,7 @@ def update_order_status(file_path, order_id, new_status):
         raise ValueError(f"Order with ID {order_id} not found.")
 
     save_orders_to_csv(orders, file_path)
+
 
 def cancel_order(file_path, order_id, product_file_path):
     orders = read_orders_from_csv(file_path)
@@ -164,5 +168,3 @@ def cancel_order(file_path, order_id, product_file_path):
         save_orders_to_csv(original_orders, file_path)
         save_products_to_csv(original_products, product_file_path)
         raise
-
-    

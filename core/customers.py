@@ -14,8 +14,9 @@ def read_customers_from_csv(file_path):
             for row in reader:
                 customers.append(row)
     except FileNotFoundError:
-        pass  
+        pass
     return customers
+
 
 def save_customers_to_csv(customers, file_path):
     with open(file_path, mode='w', newline='') as csvfile:
@@ -25,6 +26,7 @@ def save_customers_to_csv(customers, file_path):
         writer.writeheader()
         for customer in customers:
             writer.writerow(customer)
+
 
 def add_customer(file_path, customer_id, customer_name, phone, email):
     if not customer_id or not customer_name or not phone or not email:
@@ -45,9 +47,11 @@ def add_customer(file_path, customer_id, customer_name, phone, email):
     customers.append(customer)
     save_customers_to_csv(customers, file_path)
 
+
 def view_customers(file_path):
     customers = read_customers_from_csv(file_path)
     return customers
+
 
 def search_customer(file_path, search_term):
     customers = read_customers_from_csv(file_path)
@@ -60,6 +64,7 @@ def search_customer(file_path, search_term):
             search_term.lower() in customer['email'].lower()):
             matching_customers.append(customer)
     return matching_customers
+
 
 def update_customer(file_path, customer_id, updated_info):
     customers = read_customers_from_csv(file_path)
@@ -79,6 +84,7 @@ def update_customer(file_path, customer_id, updated_info):
         raise ValueError(f"Customer with ID {customer_id} not found.")
 
     save_customers_to_csv(customers, file_path)
+
 
 def delete_customer(file_path, customer_id):
     customers = read_customers_from_csv(file_path)

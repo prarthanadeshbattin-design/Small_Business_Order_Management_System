@@ -5,9 +5,9 @@
 
 import tkinter as tk
 from tkinter import ttk, messagebox
-from core.products import (read_products_from_csv,add_product, view_products, search_product, update_product, delete_product)
+from core.products import (read_products_from_csv, add_product, view_products, search_product, update_product, delete_product)
 from core.customers import read_customers_from_csv, search_customer, add_customer, update_customer, delete_customer
-from core.orders import (read_orders_from_csv,create_order,update_order_status,cancel_order)
+from core.orders import (read_orders_from_csv, create_order, update_order_status, cancel_order)
 from core.sales import daily_sales_summary, monthly_sales_summary
 
 products = read_products_from_csv("data/products.csv")
@@ -126,9 +126,12 @@ app_title.pack(pady=10)
 
 content_frame = ttk.Frame(main_frame, padding="10")
 content_frame.pack(side="right", fill="both", expand=True)
+
+
 def clear_content():
     for widget in content_frame.winfo_children():
         widget.destroy()
+
 
 def show_dashboard():
     clear_content()
@@ -151,7 +154,7 @@ def show_dashboard():
     card_frame = ttk.Frame(cards_frame, padding=15, style="Card.TFrame")
     card_frame.grid(row=0, column=0, padx=10, pady=10, sticky="nsew")
 
-    products_label = ttk.Label(card_frame, text="Products",style="CardTitle.TLabel")
+    products_label = ttk.Label(card_frame, text="Products", style="CardTitle.TLabel")
     products_label.pack(anchor="w", pady=5)
     products_count = ttk.Label(card_frame, text="0", style="CardValue.TLabel")
     products_count.pack(anchor="w", pady=5)
@@ -174,12 +177,13 @@ def show_dashboard():
     orders_card.grid(row=1, column=0, padx=10, pady=10, sticky="nsew")
 
     total_sales_card = ttk.Frame(cards_frame, padding=15, style="Card.TFrame")
-    total_sales_label = ttk.Label(total_sales_card,text="Total Sales", style="CardTitle.TLabel")
+    total_sales_label = ttk.Label(total_sales_card, text="Total Sales", style="CardTitle.TLabel")
     total_sales_label.pack(anchor="w", pady=5)
     total_sales_count = ttk.Label(total_sales_card, text="£0.00", style="CardValue.TLabel")
     total_sales_count.pack(anchor="w", pady=5)
     total_sales_count.config(text=f"£{total_sales:.2f}")
     total_sales_card.grid(row=1, column=1, padx=10, pady=10, sticky="nsew")
+
 
 def show_products():
     clear_content()
@@ -316,7 +320,7 @@ def open_update_product_window():
             else:
                 new_quantity = None
 
-            update_product("data/products.csv",product_id, new_name, new_price, new_quantity)
+            update_product("data/products.csv", product_id, new_name, new_price, new_quantity)
             messagebox.showinfo("Success", "Product updated successfully!")
             update_window.destroy()
             show_products()
@@ -357,6 +361,7 @@ def open_delete_product_window():
     delete_button = ttk.Button(delete_window, text="Delete Product", command=confirm_delete_product)
     delete_button.pack(pady=10)
 
+
 def open_add_product_window():
     add_window = tk.Toplevel(root)
     add_window.title("Add Product")
@@ -394,6 +399,7 @@ def open_add_product_window():
     save_button = ttk.Button(add_window, text="Save Product", command=save_product)
     save_button.pack(pady=10)
 
+
 def show_customers():
     clear_content()
     customers_label = ttk.Label(content_frame, text="Customers", font=("Helvetica", 20, "bold"))
@@ -410,7 +416,7 @@ def show_customers():
         content_frame,
         columns=("ID", "Name", "Phone", "Email"),
         show="headings"
-    ) 
+    )
 
     def search_customers():
         search_term = search_entry.get()
@@ -487,18 +493,19 @@ def show_customers():
     add_customer_button.pack(side="left", padx=5)
 
     update_customer_button = ttk.Button(
-    buttons_frame,
-    text="Update Customer",
-    command=open_update_customer_window
-)
+        buttons_frame,
+        text="Update Customer",
+        command=open_update_customer_window
+    )
     update_customer_button.pack(side="left", padx=5)
 
     delete_customer_button = ttk.Button(
-    buttons_frame,
-    text="Delete Customer",
-    command=open_delete_customer_window
-)
+        buttons_frame,
+        text="Delete Customer",
+        command=open_delete_customer_window
+    )
     delete_customer_button.pack(side="left", padx=5)
+
         
 def open_add_customer_window():
     add_window = tk.Toplevel(root)
@@ -566,7 +573,7 @@ def open_update_customer_window():
     customer_name_entry.pack(pady=5)
 
     phone_label = ttk.Label(update_window, text="New Phone:")
-    phone_label.pack(pady=5)    
+    phone_label.pack(pady=5)
     phone_entry = ttk.Entry(update_window)
     phone_entry.pack(pady=5)
 
@@ -602,6 +609,7 @@ def open_update_customer_window():
         command=save_customer
     )
     save_button.pack(pady=10)
+
 
 def open_delete_customer_window():
     delete_window = tk.Toplevel(root)
@@ -687,6 +695,7 @@ def show_orders():
     )
     cancel_order_button.pack(side="left", padx=5)
 
+
 def open_create_order_window():
     create_order_window = tk.Toplevel(root)
     create_order_window.title("Create Order")
@@ -709,7 +718,7 @@ def open_create_order_window():
     product_id_label = ttk.Label(create_order_window, text="Product ID:")
     product_id_label.pack(pady=5)
     product_id_entry = ttk.Combobox(
-    create_order_window,
+        create_order_window,
         values=[product["product_id"] for product in read_products_from_csv("data/products.csv")],
         state="readonly"
     )
@@ -745,6 +754,7 @@ def open_create_order_window():
     save_button = ttk.Button(create_order_window, text="Create Order", command=save_order)
     save_button.pack(pady=10)
 
+
 def open_update_order_status_window():
     update_status_window = tk.Toplevel(root)
     update_status_window.title("Update Order Status")
@@ -765,7 +775,7 @@ def open_update_order_status_window():
     )
     status_entry.pack(pady=5)
 
-    def save_updated_status():  
+    def save_updated_status():
         order_id = order_id_entry.get()
         new_status = status_entry.get()
 
@@ -779,6 +789,7 @@ def open_update_order_status_window():
 
     update_button = ttk.Button(update_status_window, text="Update Status", command=save_updated_status)
     update_button.pack(pady=10)
+
 
 def open_cancel_order_window():
     cancel_order_window = tk.Toplevel(root)
